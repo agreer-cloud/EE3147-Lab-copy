@@ -38,7 +38,7 @@ Original Compliant: Users complain that often the device is orientated upside do
 
 A tilt switch has already been tested and a module has been written to return whether or not the device is flipped upside down. A module to take care of the custom characters needed for upside down letters has also been created. What is needed next is to create code in main to load the correct characters into CGRAM and display the upside down message. 
 
-###Two tricky bits:
+### Two tricky bits:
 
 Only 8 custom characters can be stored and used at once. You will have write different characters to CGRAM for each screen. Don't worry about displaying "HIT LEFT TO EXIT" messages. Just do the do the TEMP and FREQ ones.
 The measured values will need to parsed properly. Display as accurate values as you can while staying within the CGRAM character limit.
