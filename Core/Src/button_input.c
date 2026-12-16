@@ -10,9 +10,16 @@ void ADC_ButtonInit(void) {
 
 Button GetButton(void) {
     uint32_t sum = 0;
+    ADC_ChannelConfTypeDef sConfig = {0};
+
+    sConfig.Channel = ADC_CHANNEL_0;
+    sConfig.Rank = ADC_REGULAR_RANK_1;
+    sConfig.SamplingTime = ADC_SAMPLETIME_4CYCLES;
+    HAL_ADC_ConfigChannel(&hadc, &sConfig);
 
     HAL_ADC_Start(&hadc);
     HAL_ADC_PollForConversion(&hadc, HAL_MAX_DELAY);
+
 
     // Take 10 samples
     for (int i = 0; i < 10; i++) {
