@@ -33,6 +33,7 @@ void RGB_LCD_SetCursor(RGB_LCD_HandleTypeDef *lcd, uint8_t col, uint8_t row);
 void RGB_LCD_Print(RGB_LCD_HandleTypeDef *lcd, const char *str);
 void RGB_LCD_SetRGB(RGB_LCD_HandleTypeDef *lcd, uint8_t r, uint8_t g, uint8_t b);
 void RGB_LCD_Printf(RGB_LCD_HandleTypeDef *lcd, const char *fmt, ...);
+void lcd_create_char (RGB_LCD_HandleTypeDef *lcd,uint8_t slot, const uint8_t pattern[8]);
 
 
 #endif // __RGB_LCD_H__

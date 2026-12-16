@@ -150,8 +150,8 @@ int main(void)
   	  last_click = GetButton();
 
   	  // check the orientation of the device
-  	  //flip = detect_tilt();
-  	  flip = false;
+  	  flip = detect_tilt();
+  	  //flip = false;
 
   	  // Based on the button push, display the correct screen on the LCD
   			switch (currentMenu) {
@@ -163,9 +163,17 @@ int main(void)
   						// print right side up text for the main menu
   						RGB_LCD_SetCursor(&lcd, 0, 0);
   						RGB_LCD_Print(&lcd, "MAIN MENU");
+
   					}
   					else if(flip == true){
   						// print upside down text for the main menu
+  						lcd_create_char(&lcd, 1, numU_ud);
+  						lcd_create_char(&lcd, 2, numN_ud);
+  						lcd_create_char(&lcd, 3, numE_ud);
+  						lcd_create_char(&lcd, 4, numM_ud);
+
+  						RGB_LCD_SetCursor(&lcd, 6, 1);
+  						RGB_LCD_Printf(&lcd,"%c%c%c%c",1,2,3,4);
 
   					}
 
@@ -183,14 +191,107 @@ int main(void)
 
   					if (flip == false){
   						// print right side up text for the temperature screen
+  						lcd_create_char(&lcd, 1, char_degF);
   						RGB_LCD_SetCursor(&lcd, 0, 0);
-  						RGB_LCD_Printf(&lcd, "TEMP: %.0f F", t_temp);
+  						RGB_LCD_Printf(&lcd, "TEMP: %.0f %c", t_temp,1);
   						RGB_LCD_SetCursor(&lcd, 0, 1);
   						RGB_LCD_Print(&lcd,"HIT LEFT TO EXIT");
+
   					}
   					else if(flip == true){
   						// print upside down text for the temperature screen
 
+  						lcd_create_char(&lcd, 1, char_degF_ud);
+  						if(t_temp <= 5){
+  							lcd_create_char(&lcd, 2, num5_ud);
+  							lcd_create_char(&lcd, 3, blank);
+  						}else if(t_temp <= 10){
+  							lcd_create_char(&lcd, 2, num1_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 15){
+  							lcd_create_char(&lcd, 2, num1_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 20){
+  							lcd_create_char(&lcd, 2, num2_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 25){
+  							lcd_create_char(&lcd, 2, num2_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 30){
+  							lcd_create_char(&lcd, 2, num3_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 35){
+  							lcd_create_char(&lcd, 2, num3_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 40){
+  							lcd_create_char(&lcd, 2, num4_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 45){
+  							lcd_create_char(&lcd, 2, num4_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 50){
+  							lcd_create_char(&lcd, 2, num5_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 55){
+  							lcd_create_char(&lcd, 2, num5_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 60){
+  							lcd_create_char(&lcd, 2, num6_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 65){
+  							lcd_create_char(&lcd, 2, num6_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 70){
+  							lcd_create_char(&lcd, 2, num7_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 75){
+  							lcd_create_char(&lcd, 2, num7_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 80){
+  							lcd_create_char(&lcd, 2, num8_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 85){
+  							lcd_create_char(&lcd, 2, num8_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else if(t_temp <= 70){
+  							lcd_create_char(&lcd, 2, num9_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(t_temp <= 75){
+  							lcd_create_char(&lcd, 2, num9_ud);
+  							lcd_create_char(&lcd, 3, num5_ud);
+
+  						}else{
+  							lcd_create_char(&lcd, 2, num9_ud);
+  							lcd_create_char(&lcd, 3, num9_ud);
+
+  						}
+
+  						lcd_create_char(&lcd, 4, numT_ud);
+  						lcd_create_char(&lcd, 5, numE_ud);
+  						lcd_create_char(&lcd, 6, numM_ud);
+  						lcd_create_char(&lcd, 7, numP_ud);
+
+
+
+  						RGB_LCD_SetCursor(&lcd, 6, 1);
+  						RGB_LCD_Printf(&lcd,"%c %c%c :%c%c%c%c",1,3,2,7,6,5,4);
   					}
 
   					// screen change options for temperature screen
@@ -207,13 +308,61 @@ int main(void)
 
   					if (flip == false){
   						// print right side up text for the frequency screen
+  						lcd_create_char(&lcd, 1, char_Hz);
   						RGB_LCD_SetCursor(&lcd, 0, 0);
-  						RGB_LCD_Printf(&lcd, "FREQ: %.0f Hz", freq);
+  						RGB_LCD_Printf(&lcd, "FREQ: %.0f %c", freq);
   						RGB_LCD_SetCursor(&lcd, 0, 1);
   						RGB_LCD_Print(&lcd,"HIT LEFT TO EXIT");
   					}
   					else if(flip == true){
   						// print upside down text for the frequency screen
+  						lcd_create_char(&lcd, 1, char_Hz_ud);
+  						if(freq <= 10){
+  							lcd_create_char(&lcd, 2, num1_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+  						}else if(freq <= 20){
+  							lcd_create_char(&lcd, 2, num2_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(freq <= 30){
+  							lcd_create_char(&lcd, 2, num3_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(freq <= 40){
+  							lcd_create_char(&lcd, 2, num4_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(freq <= 50){
+  							lcd_create_char(&lcd, 2, num5_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(freq <= 60){
+  							lcd_create_char(&lcd, 2, num6_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(freq <= 70){
+  							lcd_create_char(&lcd, 2, num7_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else if(freq <= 80){
+  							lcd_create_char(&lcd, 2, num8_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}else{
+  							lcd_create_char(&lcd, 2, num9_ud);
+  							lcd_create_char(&lcd, 3, num0_ud);
+
+  						}
+
+  						lcd_create_char(&lcd, 4, numF_ud);
+  						lcd_create_char(&lcd, 5, numR_ud);
+  						lcd_create_char(&lcd, 6, numE_ud);
+  						lcd_create_char(&lcd, 7, numQ_ud);
+
+
+
+  						RGB_LCD_SetCursor(&lcd, 6, 1);
+  						RGB_LCD_Printf(&lcd, "%c %c%c :%c%c%c%c",1,3,2,7,6,5,4);
   					}
 
   					// screen change options for frequency screen

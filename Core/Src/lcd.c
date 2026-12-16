@@ -120,7 +120,16 @@ void RGB_LCD_Printf(RGB_LCD_HandleTypeDef *lcd, const char *fmt, ...) {
 }
 
 
+void lcd_create_char (RGB_LCD_HandleTypeDef *lcd,uint8_t slot, const uint8_t pattern[8]){
+	slot &= 0x7;
+	lcd_send_command(lcd,0x40 | (slot<<3));
+	for (int i = 0; i < 8; i++)
+	{
+	lcd_send_data(lcd,pattern[i]);
+	}
 
+	//lcd_send_command(0x80); // go to beginning of line 1, for example
+}
 
 
 
