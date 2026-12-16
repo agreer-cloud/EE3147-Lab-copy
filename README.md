@@ -5,7 +5,7 @@ This is a simulated research group project for Michigan Tech's EE3174 lab.
 This repository contains a complete STM32CubeIDE project structure. 
 You can import it directly into your STM32CubeIDE workspace to begin working on the lab.
 
-#Procedure
+# Procedure
 
 ## Materials and Resources:
 
